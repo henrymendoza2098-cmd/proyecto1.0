@@ -1,0 +1,276 @@
+
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+        :root {
+        
+            --bg-page: #f0f8ff; 
+            --primary-gradient: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+            --secondary-gradient: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+            
+            --text-main: #1e293b;
+            --text-light: #64748b;
+            --white: #ffffff;
+            
+         
+            --radius-lg: 30px;
+            --radius-md: 20px;
+            --radius-pill: 50px;
+            --shadow-card: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-page);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden; 
+        }
+
+        /* --- CONTENEDOR PRINCIPAL SPLIT-SCREEN --- */
+        .master-container {
+            display: flex;
+            width: 1000px;
+            height: 650px;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            overflow: hidden; 
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* --- PANEL IZQUIERDO (INFORMACIÓN FINA) --- */
+        .info-panel {
+            flex: 1; 
+            background: var(--primary-gradient);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            z-index: 500;
+        }
+
+        /* Decoración de burbujas de fondo */
+        .info-panel::before, .info-panel::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        .info-panel::before { width: 300px; height: 300px; top: -100px; left: -100px; }
+        .info-panel::after { width: 200px; height: 200px; bottom: -50px; right: -50px; }
+
+        .info-panel h1 {
+            font-size: 3rem;
+            margin: 0 0 15px;
+            font-weight: 700;
+            position: relative; z-index: 1;
+        }
+
+        .info-panel h1 i { margin-right: 10px; font-size: 2.5rem; }
+
+        .info-panel p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin: 0 0 40px;
+            font-weight: 400;
+            opacity: 0.9;
+            position: relative; z-index: 1;
+        }
+
+        .feat-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: left;
+            width: 100%;
+            max-width: 350px;
+            position: relative; z-index: 1;
+        }
+
+        .feat-list li {
+            margin-bottom: 15px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .feat-list li i {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 12px;
+            margin-right: 15px;
+            width: 40px;
+            text-align: center;
+        }
+
+        /* --- PANEL DERECHO (LOGIN/REGISTRO SLIDE) --- */
+        .auth-panel {
+            flex: 1; /* Ocupa el 50% */
+            background: var(--secondary-gradient);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Selector Superior (Burbuja Flotante) */
+        .card-nav {
+            display: flex;
+            padding: 8px;
+            background: #e2e8f0;
+            margin: 40px 50px 10px;
+            border-radius: var(--radius-pill);
+            position: relative;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-light);
+            z-index: 2;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-btn.active { color: var(--white); }
+
+        .nav-indicator {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: calc(50% - 10px);
+            height: calc(100% - 10px);
+            background: var(--primary-gradient);
+            border-radius: var(--radius-pill);
+            transition: var(--transition);
+            z-index: 1;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Contenedor Deslizable Interno */
+        .form-slide-container {
+            flex: 1;
+            display: flex;
+            width: 200%;
+            transition: var(--transition);
+        }
+
+        .form-content {
+            width: 50%; 
+            padding: 30px 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h2 {
+            margin: 0 0 30px;
+            font-size: 1.8rem;
+            text-align: center;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .input-group { margin-bottom: 20px; }
+
+        label {
+            display: block;
+            margin-left: 18px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        input {
+            width: 100%;
+            padding: 16px 22px;
+            background: var(--white);
+            border: 2px solid transparent;
+            border-radius: var(--radius-md);
+            box-sizing: border-box;
+            outline: none;
+            font-size: 0.95rem;
+            font-family: 'Quicksand', sans-serif;
+            transition: 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        input:focus {
+            border-color: #bfdbfe;
+            background: var(--white);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.05);
+        }
+
+        /* Roles con Iconos */
+        .role-selection { display: flex; gap: 15px; margin-top: 5px; }
+        .role-option { flex: 1; position: relative; }
+        .role-option input { position: absolute; opacity: 0; cursor: pointer; }
+
+        .role-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 18px 10px;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .role-label i { font-size: 1.6rem; margin-bottom: 10px; color: var(--text-light); transition: 0.3s; }
+        .role-label span { font-weight: 600; font-size: 0.9rem; color: var(--text-light); }
+
+        .role-option input:checked + .role-label {
+            background: #eff6ff;
+            border-color: #3b82f6;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.1);
+        }
+
+        .role-option input:checked + .role-label i,
+        .role-option input:checked + .role-label span { color: #2563eb; }
+
+        /* Botón Submit */
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            background: var(--primary-gradient);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-pill);
+            font-size: 1.05rem;
+            font-weight: 700;
+            font-family: 'Quicksand', sans-serif;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 25px rgba(37, 99, 235, 0.3);
+        }
+
+   
+        .show-register { transform: translateX(-50%); }
+

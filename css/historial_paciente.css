@@ -1,0 +1,443 @@
+  @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+        :root {
+            --bg-page: #f0f7ff;
+            --primary-grad: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-light: #64748b;
+            --accent-soft: #eff6ff;
+            --radius-bubble: 30px;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+  
+        .history-container {
+            width: 100%;
+            height: 956px;
+            background: var(--white);
+            border-radius: var(--radius-bubble);
+            box-shadow: var(--shadow);
+            display: flex;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .patient-sidebar {
+            width: 350px;
+            background: var(--accent-soft);
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-right: 1px solid #e2e8f0;
+            height: 100%;
+        }
+
+        .avatar-circle {
+            width: 100px;
+            height: 100px;
+            background: var(--primary-grad);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .patient-sidebar h2 { margin: 0; font-size: 1.5rem; color: #1e3a8a; }
+        .patient-sidebar .id-tag { 
+            font-size: 0.85rem; 
+            background: #dbeafe; 
+            color: #1e40af; 
+            padding: 4px 12px; 
+            border-radius: 20px; 
+            margin-top: 5px;
+            font-weight: 700;
+        }
+
+        .info-card {
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .info-section { margin-bottom: 15px; }
+        .info-section:last-child { margin-bottom: 0; }
+        .info-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-light); font-weight: 700; display: block; }
+        .info-value { font-size: 0.95rem; font-weight: 600; color: var(--text-main); }
+        .info-value i { color: #3b82f6; margin-right: 8px; width: 15px; }
+
+        /* =========================================
+           PANEL DERECHO: CONTENIDO DINÁMICO
+           ========================================= */
+        .main-history {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navegación Superior (Pestañas) */
+        .history-nav {
+            display: flex;
+            background: #f1f5f9;
+            padding: 6px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: inherit;
+            color: var(--text-light);
+            z-index: 2;
+            transition: color 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-tab.active { color: white; }
+
+        .nav-slider {
+            position: absolute;
+            top: 6px; left: 6px;
+            width: calc(50% - 6px);
+            height: calc(100% - 12px);
+            background: var(--primary-grad);
+            border-radius: 40px;
+            transition: var(--transition);
+            z-index: 1;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+       
+        .tab-content { display: none; flex: 1; overflow-y: auto; padding-right: 10px; }
+        .tab-content.active { display: block; }
+
+    
+        .history-item {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+        .history-item:hover { border-color: #bfdbfe; background: #f1f7ff; transform: scale(1.01); }
+
+        .item-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+        .item-date { font-weight: 700; font-size: 0.9rem; color: #2563eb; }
+        .item-doctor { font-size: 0.85rem; color: var(--text-light); }
+        .item-body { font-size: 0.95rem; line-height: 1.5; color: var(--text-main); }
+
+      
+        .btn-add {
+            background: #ecfdf5;
+            color: #059669;
+            border: 2px dashed #10b981;
+            border-radius: 20px;
+            padding: 15px;
+            width: 100%;
+            cursor: pointer;
+            font-weight: 700;
+            margin-bottom: 20px;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-add:hover { background: #10b981; color: white; border-style: solid; }
+
+     
+        .tab-content::-webkit-scrollbar { width: 6px; }
+        .tab-content::-webkit-scrollbar-track { background: transparent; }
+        .tab-content::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .info-section {
+    margin-bottom: 18px; 
+}
+
+.info-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--text-light);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.info-value {
+    display: flex;
+    align-items: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Estilo para que todos los iconos midan y pesen lo mismo */
+.info-value i {
+    color: #3b82f6; 
+    margin-right: 12px;
+    width: 20px; 
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+
+/* --- Estilos del Modal (Capa de fondo) --- */
+.modal-overlay {
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(30, 41, 59, 0.7); /* Azul oscuro translúcido */
+    backdrop-filter: blur(5px); /* Efecto de desenfoque moderno */
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* --- Caja del Formulario --- */
+.modal-content {
+    background: #ffffff;
+    width: 100%;
+    max-width: 650px;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    animation: modalAppear 0.3s ease-out;
+}
+
+@keyframes modalAppear {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* --- Cabecera del Modal --- */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.modal-header h3 {
+    font-size: 1.4rem;
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.modal-header h3 span {
+    color: #3b82f6; /* Azul médico */
+    display: block;
+    font-size: 1rem;
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+.close-btn {
+    background: #f1f5f9;
+    border: none;
+    font-size: 22px;
+    color: #64748b;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: grid;
+    place-items: center;
+}
+
+.close-btn:hover {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+/* --- Campos del Formulario --- */
+.modal-content .field {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-content label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.modal-content input[type="text"],
+.modal-content input[type="date"],
+.modal-content textarea {
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    background: #f8fafc;
+    transition: all 0.3s ease;
+    color: #334155;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+/* Área de Diagnóstico */
+.modal-content textarea {
+    resize: none;
+    font-family: inherit;
+}
+
+/* Reutilización del Grid */
+.modal-content .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* --- Botón Guardar --- */
+.btn-save-black-stroke {
+    width: 100%;
+    padding: 14px;
+    background: #1e293b; /* Color oscuro profesional */
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-save-black-stroke:hover {
+    background: #3b82f6;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3);
+}
+
+.btn-full-action {
+    width: 100%; /* Ocupa todo el ancho disponible */
+    padding: 16px 24px;
+    margin-bottom: 25px; /* Espacio con las consultas de abajo */
+    
+    background: #ffffff;
+    color: #3b82f6; /* Azul médico */
+    border: 2px dashed #3b82f6; /* Borde punteado estilo "Agregar" */
+    border-radius: 12px;
+    
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Efecto al pasar el mouse */
+.btn-full-action:hover {
+    background-color: #eff6ff; /* Fondo azul muy claro */
+    border-style: solid; /* Cambia a línea sólida al pasar el mouse */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+/* Efecto al hacer clic */
+.btn-full-action:active {
+    transform: translateY(0);
+    background-color: #dbeafe;
+}
+
+/* Estilo del icono dentro del botón */
+.btn-full-action i {
+    font-size: 18px;
+}
+
+.card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            width: 300px;
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s ease;
+            margin-top: 20px;
+        }
+
+  
+        .card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover; /* Mantiene la proporción de la imagen */
+            border: 4px solid #007bff;
+            margin-bottom: 15px;
+        }
+
+     
+        .card p {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+
+        /* Contenedor que alinea niño y representante */
+.fichas-flex-container {
+    display: flex;
+    flex-direction: row; /* Uno al lado del otro */
+    gap: 20px;           /* Espacio entre las dos fichas */
+    align-items: flex-start;
+}
+
+/* Ajuste para que cada sección ocupe un espacio equitativo */
+.ficha-seccion {
+    flex: 1;
+    min-width: 250px; /* Evita que se encojan demasiado */
+}
+
+/* Ajuste del sidebar para que no quede muy angosto */
+.patient-sidebar {
+    width: auto; /* Permite que crezca según el contenido flex */
+    max-width: 700px; /* Ajusta según el ancho de tu diseño */
+    padding: 20px;
+}
+
+/* Responsive: si la pantalla es pequeña, se ponen uno abajo del otro */
+@media (max-width: 768px) {
+    .fichas-flex-container {
+        flex-direction: column;
+    }
+}
+  

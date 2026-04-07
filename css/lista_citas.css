@@ -1,0 +1,120 @@
+
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+        :root {
+            --bg-page: #f0f9ff;
+            --primary: #3b82f6;
+            --primary-grad: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-light: #64748b;
+            --radius-bubble: 25px;
+            --soft-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        }
+
+
+        .container {
+            width: 100%;
+            height: 956px;
+            
+        }
+
+        /* Encabezado fuera del cuadro */
+        .header-list {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 25px;
+        }
+
+        .header-list h2 { color: var(--text-main); margin: 0; font-size: 1.8rem; }
+
+        .btn-new {
+            background: var(--primary-grad);
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 8px 15px rgba(37, 99, 235, 0.2);
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-new:hover { transform: translateY(-2px); }
+
+        /* EL CUADRO ÚNICO (Contenedor de la lista) */
+        .main-list-container {
+            width: 100%;
+            
+            background: var(--white);
+            border-radius: var(--radius-bubble);
+            box-shadow: var(--soft-shadow);
+            overflow: hidden; /* Para que las esquinas de las filas no se salgan */
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* Fila de Títulos (Opcional, estilo tabla) */
+        .list-header {
+            display: grid;
+            grid-template-columns: 120px 1.5fr 1.2fr 1fr 100px;
+            background: #f8fafc;
+            padding: 20px;
+            border-bottom: 1px solid #edf2f7;
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Cada fila de cita */
+        .appointment-row {
+            display: grid;
+            grid-template-columns: 120px 1.5fr 1.2fr 1fr 100px;
+            padding: 20px;
+            align-items: center;
+            border-bottom: 1px solid #f1f5f9;
+            transition: background 0.3s;
+        }
+
+        .appointment-row:last-child { border-bottom: none; }
+        .appointment-row:hover { background: #f0f7ff; }
+
+        /* Estilos de columnas individuales */
+        .col-time { color: var(--primary); font-weight: 700; font-size: 0.95rem; }
+        .col-time span { display: block; color: var(--text-light); font-weight: 400; font-size: 0.8rem; }
+
+        .col-patient { font-weight: 700; color: var(--text-main); font-size: 1rem; }
+        .col-rep { color: var(--text-light); font-size: 0.9rem; }
+        .col-rep i { margin-right: 5px; opacity: 0.7; }
+
+        .col-doc { font-weight: 600; color: var(--text-main); font-size: 0.9rem; }
+        .col-doc i { color: var(--primary); margin-right: 8px; }
+
+        .status-pill {
+            background: #ecfdf5;
+            color: #10b981;
+            padding: 6px 12px;
+            
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .no-data {
+            padding: 60px;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        /* Responsive simple */
+        @media (max-width: 800px) {
+            .list-header { display: none; }
+            .appointment-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+        }
+ 

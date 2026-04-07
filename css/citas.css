@@ -1,0 +1,164 @@
+
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+        :root {
+            --bg-page: #f0f9ff;
+            --primary: #3b82f6;
+            --primary-grad: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-light: #64748b;
+            --radius-bubble: 25px;
+            --soft-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .master-card {
+            width: 100%;
+           height: 956px;
+            background: var(--white);
+            
+            
+            display: flex;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+     
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-link {
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            border-radius: 18px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-link.active {
+            background: var(--primary-grad);
+            color: white;
+            box-shadow: 0 8px 15px rgba(37, 99, 235, 0.2);
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .content { 
+            
+            
+            flex: 1; 
+            padding: 45px;
+
+         }
+
+        .header-title { margin-bottom: 30px; }
+        .header-title h2 { margin: 0; font-size: 1.7rem; color: var(--text-main); }
+        .header-title p { margin: 5px 0 0; color: var(--text-light); font-size: 0.95rem; }
+
+        /* FORMULARIO */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .full { grid-column: span 2; }
+
+        .field-group { display: flex; flex-direction: column; }
+
+        label {
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            margin-left: 12px;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        select, input {
+            padding: 15px 20px;
+            border-radius: 20px;
+            border: 2px solid #f1f5f9;
+            background: #f8fafc;
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+            color: var(--text-main);
+        }
+
+        select:focus, input:focus {
+            border-color: #bfdbfe;
+            background: white;
+        }
+
+        /* ÁREA DE MÉDICOS DINÁMICA */
+        .doctors-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 5px;
+        }
+
+        .doc-item { flex: 1; min-width: 150px; position: relative; }
+        .doc-item input { position: absolute; opacity: 0; cursor: pointer; }
+
+        .doc-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            background: #f8fafc;
+            border: 2px solid transparent;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .doc-card i { font-size: 1.4rem; margin-bottom: 8px; color: var(--text-light); }
+        .doc-card span { font-weight: 700; font-size: 0.85rem; display: block; }
+        .doc-card small { color: var(--text-light); font-size: 0.75rem; }
+
+        .doc-item input:checked + .doc-card {
+            background: #eff6ff;
+            border-color: var(--primary);
+            transform: scale(1.03);
+        }
+        .doc-item input:checked + .doc-card i, 
+        .doc-item input:checked + .doc-card span { color: var(--primary); }
+
+        /* BOTÓN AGENDAR */
+        .btn-confirm {
+            grid-column: span 2;
+            padding: 18px;
+            background: var(--primary-grad);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.15);
+            transition: var(--transition);
+        }
+
+        .btn-confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(37, 99, 235, 0.25);
+        }
